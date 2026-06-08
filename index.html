@@ -6,6 +6,21 @@
 <title>Harsha T S — AI Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
 <style>
+
+  .hero-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .cursor {
+      animation: blink 0.8s infinite;
+  }
+  @keyframes blink {
+      50% {
+          opacity: 0;
+      }
+  }
+
   :root {
     --bg: #0a0a0f;
     --surface: #12121a;
@@ -110,12 +125,12 @@
     animation: fadeUp 0.7s 0.1s ease both;
   }
   .hero-name span { color: var(--accent); }
-  .hero-title {
+  /* .hero-title {
     font-family: 'Lora', serif; font-style: italic;
     font-size: clamp(1.1rem, 2.5vw, 1.6rem);
     color: var(--muted); margin-top: 1rem;
     animation: fadeUp 0.7s 0.2s ease both;
-  }
+  } */
   .hero-desc {
     max-width: 560px; font-size: 0.92rem; color: var(--muted);
     margin-top: 1.5rem; line-height: 1.8;
@@ -341,7 +356,7 @@
   <div class="hero-glow2"></div>
   <div class="hero-tag">Open to GenAI Engineer/ Developer Roles</div>
   <h1 class="hero-name">T S<br/><span>Harsha</span></h1>
-  <p class="hero-title">GenAI Enginner | RAG Specialist | AI Systems Builer | Agentic AI | LLM Architect</p>
+  <p class="hero-title hero-role">GenAI Enginner | RAG Specialist | AI Systems Builer | Agentic AI | LLM Architect</p>
   <p class="hero-desc">
     Building intelligent systems with LLMs, RAG pipelines, and agentic tooling.
     Currently at Tata Consultancy Services — turning AI research into production-ready products.
@@ -612,6 +627,41 @@ A high-performance conversational RAG platform built on FAISS and Chroma that en
       a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
     });
   });
+
+
+  (function initTypewriter() {
+    const roleEl = document.querySelector('.hero-role');
+    if (!roleEl) return;
+
+    const roles   = ['GenAI Engineer', 'LLM Architect', 'RAG Specialist', 'AI Systems Builder'];
+    const PREFIX  = '# ';
+    const TYPE_MS = 80;
+    const DEL_MS  = 40;
+    const PAUSE   = 2000;
+
+    let roleIdx  = 0;
+    let charIdx  = 0;
+    let deleting = false;
+
+    function tick() {
+      const full = PREFIX + roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        roleEl.textContent = full.slice(0, charIdx);
+        if (charIdx === full.length) { deleting = true; setTimeout(tick, PAUSE); return; }
+        setTimeout(tick, TYPE_MS);
+      } else {
+        charIdx--;
+        roleEl.textContent = full.slice(0, charIdx);
+        if (charIdx === PREFIX.length) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
+        setTimeout(tick, DEL_MS);
+      }
+    }
+    tick();
+  })();
+
+
+
 </script>
 </body>
 </html>
