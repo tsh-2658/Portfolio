@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Harsha T S — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --accent: #7fffb2;
+    --accent2: #5be0ff;
+    --accent3: #ff7faa;
+    --text: #e8e8f0;
+    --muted: #6e6e8a;
+    --heading: #f0f0ff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--accent); letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.6rem;
+    font-family: 'DM Mono', monospace;
+  }
+  h1, h2, h3 { font-family: 'Syne', sans-serif; color: var(--heading); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 10rem; padding-bottom: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(127,255,178,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,255,178,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: -10%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(127,255,178,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; bottom: 10%; right: -5%;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,224,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(127,255,178,0.3);
+    padding: 0.3rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800; line-height: 1.0;
+    color: var(--heading);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--muted); margin-top: 1rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-desc {
+    max-width: 560px; font-size: 0.92rem; color: var(--muted);
+    margin-top: 1.5rem; line-height: 1.8;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    font-family: 'DM Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #afffcc; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 3rem; left: 4rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+    animation: fadeUp 0.7s 0.6s ease both;
+  }
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--muted);
+    animation: scrollPulse 2s infinite;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+  .stat-item { border-left: 2px solid var(--accent); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+    color: var(--heading); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ABOUT */
+  #about { border-top: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+  .about-text h2 { font-size: 2.4rem; margin-bottom: 1.5rem; }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: 0.9rem; }
+  .about-text p em { color: var(--accent2); font-style: normal; }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+  }
+  .about-card h3 { font-size: 1rem; margin-bottom: 1.2rem; color: var(--accent); font-family: 'DM Mono', monospace; font-weight: 400; letter-spacing: 0.08em; }
+  .about-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .about-card li { font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.8rem; align-items: flex-start; }
+  .about-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* SKILLS */
+  #skills { border-top: 1px solid var(--border); }
+  #skills h2 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+  #skills > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 3rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-card-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .skill-icon { font-size: 1.3rem; }
+  .skill-card h3 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heading); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.72rem; padding: 0.25rem 0.7rem;
+    background: rgba(127,255,178,0.07); color: var(--accent);
+    border: 1px solid rgba(127,255,178,0.2); border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .tag.blue { background: rgba(91,224,255,0.07); color: var(--accent2); border-color: rgba(91,224,255,0.2); }
+  .tag.pink { background: rgba(255,127,170,0.07); color: var(--accent3); border-color: rgba(255,127,170,0.2); }
+
+  /* PROJECTS */
+  #projects { border-top: 1px solid var(--border); }
+  #projects h2 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+  #projects > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 3rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 2rem; display: flex; flex-direction: column; gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: rgba(127,255,178,0.3); transform: translateY(-4px); }
+  .project-num { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; }
+  .project-card h3 { font-size: 1.1rem; color: var(--heading); }
+  .project-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; flex: 1; }
+  .project-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-link {
+    font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+
+  /* EXPERIENCE */
+  #experience { border-top: 1px solid var(--border); }
+  #experience h2 { font-size: 2.4rem; margin-bottom: 3rem; }
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 0.6rem; bottom: 0.6rem;
+    width: 1px; background: var(--border);
+  }
+  .exp-item { position: relative; padding-bottom: 3rem; }
+  .exp-dot {
+    position: absolute; left: -2.4rem; top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px rgba(127,255,178,0.5);
+  }
+  .exp-date { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .exp-role { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+  .exp-company { font-size: 0.85rem; color: var(--accent2); margin-bottom: 0.8rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li { font-size: 0.85rem; color: var(--muted); padding-left: 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 3rem; }
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.4rem; display: flex; gap: 1rem; align-items: center;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent2); }
+  .cert-badge { font-size: 1.6rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.82rem; color: var(--heading); font-weight: 600; line-height: 1.4; }
+  .cert-issuer { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* CONTACT */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center; padding-top: 7rem; padding-bottom: 7rem;
+  }
+  #contact h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+  #contact p { color: var(--muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 1.6rem;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); text-decoration: none; border-radius: 2px;
+    font-size: 0.8rem; letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 2rem 4rem;
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+  }
+  footer span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { gap: 2rem; }
+    .hero-scroll { display: none; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">T S H</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">Open to GenAI Engineer/ Developer Roles</div>
+  <h1 class="hero-name">T S<br/><span>Harsha</span></h1>
+  <p class="hero-title">GenAI Enginner | RAG Specialist | AI Systems Builer | Agentic AI | LLM Architect</p>
+  <p class="hero-desc">
+    Building intelligent systems with LLMs, RAG pipelines, and agentic tooling.
+    Currently at Tata Consultancy Services — turning AI research into production-ready products.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">2+</div><div class="stat-label">Years Exp.</div></div>
+    <div class="stat-item"><div class="stat-num">AI‑102</div><div class="stat-label">Azure Certified</div></div>
+    <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">AI Projects</div></div>
+  </div>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn btn-primary">Get in Touch →</a>
+    <a href="https://github.com/tsh-2658/Projects" class="btn btn-outline">View Projects</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div> scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <h2>Who I Am</h2>
+      <p>I'm <em> Tirukkovalluri Sri Harsha</em>, an AI Engineer at TCS with a B.Tech in Computer Science from Vignan's Institute. I specialise in building <em>LLM-powered applications</em> — from document intelligence systems to multi-agent workflows.</p>
+      <p>My work sits at the intersection of <em>applied AI research</em> and software engineering. I care deeply about building reliable, observable AI systems that actually ship to production.</p>
+      <p>I'm actively exploring opportunities in dedicated AI Engineering and Developer roles, with a focus on agentic AI, RAG architectures, and cloud-native ML systems.</p>
+      <div style="margin-top:2rem;">
+        <a href="#contact" class="btn btn-outline" style="font-size:0.78rem;">Let's Connect →</a>
+      </div>
+    </div>
+    <div>
+      <div class="about-card">
+        <h3>// Quick Facts</h3>
+        <ul>
+          <li>B.Tech CSE — Vignan's Institute</li>
+          <li>Microsoft Azure AI Engineer Associate (AI-102)</li>
+          <li>Based in Visakhapatnam, India</li>
+          <li>Focused on LLMs, RAG, and Agentic AI</li>
+          <li>Active GitHub Copilot & Cursor power user</li>
+          <li>DSA in Python — currently mastering DP patterns</li>
+        </ul>
+      </div>
+      <div class="about-card" style="margin-top:1rem;">
+        <h3>// Currently Learning</h3>
+        <ul>
+          <li>Advanced DSA</li>
+          <li>AI observability & evaluation frameworks</li>
+          <li>Multi-agent orchestration patterns</li>
+          <li>System design for LLM-backed services</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2>Tech Stack</h2>
+  <p>The tools and frameworks I use to ship intelligent systems.</p>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><span class="skill-icon">🤖</span><h3>LLM & GenAI</h3></div>
+      <div class="skill-tags">
+        <span class="tag">LangChain</span><span class="tag">LlamaIndex</span>
+        <span class="tag">OpenAI API</span><span class="tag">Azure OpenAI</span>
+        <span class="tag">RAG</span><span class="tag">Prompt Engineering</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><span class="skill-icon">🧠</span><h3>Agentic AI</h3></div>
+      <div class="skill-tags">
+        <span class="tag">Multi-agent Systems</span>
+        <span class="tag">Tool Use</span>
+        <span class="tag">GitHub Copilot</span>
+        <span class="tag">Cursor Agent Mode</span>
+        <span class="tag">AI Code Review</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><span class="skill-icon">🗄️</span><h3>Vector & Data</h3></div>
+      <div class="skill-tags">
+        <span class="tag blue">FAISS</span><span class="tag blue">Pinecone</span>
+        <!-- <span class="tag blue">Chroma</span><span class="tag blue">Weaviate</span> -->
+        <span class="tag blue">Embeddings</span><span class="tag blue">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><span class="skill-icon">☁️</span><h3>Cloud & DevOps</h3></div>
+      <div class="skill-tags">
+        <span class="tag pink">Azure</span><span class="tag pink">Docker</span>
+        <!-- <span class="tag pink">Kubernetes</span><span class="tag pink">Azure AI Services</span> -->
+        <span class="tag pink">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><span class="skill-icon">🐍</span><h3>Languages</h3></div>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">SQL</span>
+        <span class="tag">C</span><span class="tag">C++</span>
+        <span class="tag blue">Java</span><span class="tag blue">Bash</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><span class="skill-icon">🔬</span><h3>ML Foundations</h3></div>
+      <div class="skill-tags">
+        <span class="tag pink">Transformers</span><span class="tag pink">Fine-tuning</span>
+        <span class="tag pink">Evaluation</span><span class="tag pink">HuggingFace</span>
+        <span class="tag pink">Scikit-learn</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — Projects</div>
+  <h2>Selected Work</h2>
+  <p>A selection of AI engineering projects — from RAG systems to intelligent automation.</p>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <h3>DocChat: Enterprise Conversational RAG Platform</h3>
+      <p>
+A production-grade RAG system using a LangGraph Supervisor-Agent architecture to process 1,000+ enterprise documents across SQL, CSV, and PDF formats. Combines hybrid keyword-vector search, semantic chunking, and cross-encoder reranking for high-precision, low-noise retrieval.</p>
+      <div class="project-footer">
+        <div class="project-techs">
+          <span class="tag">LangGraph</span><span class="tag blue">LangChain</span><span class="tag pink">FAISS</span>
+          <span class="tag">Gemini</span><span class="tag blue">Python</span><span class="tag pink">Streamlit</span>
+        </div>
+        <a href="https://github.com/tsh-2658/Projects/tree/main/DocChat" class="project-link">View →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <h3>Human-in-the-Loop (HITL) Agentic Workflow</h3>
+      <p>A fault-tolerant LangGraph state machine with embedded HITL verification nodes for critical enterprise decision pathways. Features real-time state interruption, manual approval gates, and deterministic compliance guarantees across LLM graph execution flows.</p>
+      <div class="project-footer">
+        <div class="project-techs">
+          <span class="tag">LangChain</span><span class="tag blue">Python</span><span class="tag pink">Docker</span>
+        </div>
+        <a href="https://github.com/tsh-2658/Projects/tree/main/HITL" class="project-link">View →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <h3>Minutes of Meetings (MOM) Contextual Analyzer</h3>
+      <p>An end-to-end multi-agent pipeline that converts multi-modal corporate communications — audio and text — into structured knowledge assets. Integrates custom speech-to-text with NLP to extract action items, assign ownership, and generate high-fidelity meeting minutes.</p>
+      <div class="project-footer">
+        <div class="project-techs">
+          <span class="tag">LangChain</span><span class="tag blue">Gemini</span><span class="tag pink">FastAPI</span>
+          <span class="tag">Streamlit</span><span class="tag blue">Speech-to-Text</span><span class="tag pink">RAG</span>
+          <span class="tag">NLP</span>
+        </div>
+        <a href="https://github.com/tsh-2658/Projects/tree/main/Minutes%20of%20Meetings" class="project-link">View →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <h3>Multi-Modal Enterprise RAG System</h3>
+      <p>
+A high-performance conversational RAG platform built on FAISS and Chroma that enables natural-language querying over large enterprise knowledge bases. Delivers 30–40% productivity gains through optimized embedding indexing and hallucination-resistant fallback prompting.</p>
+      <div class="project-footer">
+        <div class="project-techs">
+          <span class="tag">LangGraph</span><span class="tag blue">NPL</span><span class="tag pink">Multi-agents</span>
+          <span class="tag">FAISS</span><span class="tag blue">Streamlit</span>
+        </div>
+        <a href="https://github.com/tsh-2658/Projects/tree/main/Multi-modal_RAG" class="project-link">View →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE & CERTS -->
+<section id="experience">
+  <div class="section-label">04 — Experience & Certifications</div>
+  <h2>Where I've Been</h2>
+
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-date">Jan, 2025 — Present</div>
+      <div class="exp-role">AI Engineer</div>
+      <div class="exp-company">Tata Consultancy Services (TCS)</div>
+      <ul class="exp-bullets">
+        <li>Built and deployed RAG pipelines using LangChain & LlamaIndex to power enterprise document Q&A systems.</li>
+        <li>Designed multi-agent workflows with custom tool integrations, reducing manual processing time across key workflows.</li>
+        <li>Integrated GitHub Copilot (VS Code, CLI, Chat, Workspace) and Cursor agent mode into developer workflows, including AI-generated code review practices.</li>
+        <li>Deployed LLM-backed services on Azure with Docker/Kubernetes for production-grade reliability and scalability.</li>
+        <li>Collaborated with cloud architects on Azure AI Services integrations including Azure OpenAI and Form Recognizer.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:4rem;">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <div class="cert-badge">🏅</div>
+      <div>
+        <div class="cert-name">Microsoft Azure AI Engineer Associate</div>
+        <div class="cert-issuer">Microsoft · AI-102 · Active</div>
+      </div>
+    </div>
+    <!-- <div class="cert-card reveal">
+      <div class="cert-badge">🎓</div>
+      <div>
+        <div class="cert-name">B.Tech in Computer Science & Engineering</div>
+        <div class="cert-issuer">Vignan's Institute</div>
+      </div>
+    </div> -->
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;display:flex;">05 — Contact</div>
+  <h2 class="reveal">Let's Build<br/>Something <span style="color:var(--accent)">Intelligent.</span></h2>
+  <p class="reveal">
+    Open to GenAI Engineer/ Developer roles, agentic AI projects, and interesting collaborations.
+    Drop me a message — I respond promptly.
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:harsha888jnv@example.com" class="contact-link">✉ Email</a>
+    <a href="https://www.linkedin.com/in/tirukkovalluri-sri-harsha-712257208/" target="_blank" class="contact-link">in LinkedIn</a>
+    <a href="https://github.com/tsh-2658" target="_blank" class="contact-link">⌥ GitHub</a>
+    <a href="https://docs.google.com/document/d/1b7hNgWt5lF9LYS85_W8ZDQVaiGPciAzrOI-G9DTD-GA/edit?usp=drive_link" class="contact-link">📄 Resume</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Built by <span>T S Harsha</span> | Gen. AI Engineer  
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
